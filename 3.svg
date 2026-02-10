@@ -1,0 +1,4 @@
+<?xml version="1.0" encoding="utf-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="225.0003 225 125.0001 125" width="125.0001px" height="125px" xmlns:bx="https://boxy-svg.com">
+  <path style="stroke-width: 5px; fill: rgb(136, 221, 131); stroke: rgb(164, 239, 159); transform-origin: 287.5px 287.5px 0px;" transform="matrix(1, 0, 0.000001, 1, 0.00031862, 0)" d="M 255 225 H 320 A 30 30 0 0 1 350 255 V 290 A 60 60 0 0 0 290 350 H 255 A 30 30 0 0 1 225 320 V 255 A 30 30 0 0 1 255 225 Z" bx:shape="rect 225 225 125 125 0 30 30 0 30 30 2 60 60 0 30 30 2@128b1e93"/>
+</svg>

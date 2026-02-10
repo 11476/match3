@@ -1,0 +1,97 @@
+* {
+  box-sizing: border-box;
+
+  font-family:
+    "Lucida Sans", "Lucida Sans Regular", "Lucida Grande",
+    "Lucida Sans Unicode", Verdana, sans-serif;
+}
+.grid {
+  display: grid;
+  grid-template-columns: 10vmin 10vmin 10vmin 10vmin 10vmin 10vmin 10vmin 10vmin;
+  grid-template-rows: 10vmin 10vmin 10vmin 10vmin 10vmin 10vmin 10vmin 10vmin;
+  grid-template-areas:
+    "AA AB AC AD AE AF AG AH"
+    "BA BB BC BD BE BF BG BH"
+    "CA CB CC CD CE CF CG CH"
+    "DA DB DC DD DE DF DG DH"
+    "EA EB EC ED EE EF EG EH"
+    "FA FB FC FD FE FF FG FH"
+    "GA GB GC GD GE GF GG GH"
+    "HA HB HC HD HE HF HG HH";
+  gap: 5px 5px;
+  padding: 1em;
+  border-radius: 1em;
+  background-color: gray;
+  width: min-content;
+  height: min-content;
+}
+.cell {
+  background-color: transparent;
+  width: 10vmin;
+  height: 10vmin;
+  object-fit: scale-down;
+  background-color: #8f8f7f;
+  border-radius: 3px;
+  padding: 2px;
+}
+.cellmatch {
+  width: 10vmin;
+  height: 10vmin;
+  object-fit: scale-down;
+  animation-name: shrink;
+  animation-duration: 0.44s;
+}
+
+@keyframes special {
+  from {
+    width: 10vmin;
+    height: 10vmin;
+    transform: rotate(0deg);
+  }
+
+  to {
+    width: 0;
+    height: 0;
+    transform: rotate(120deg);
+  }
+}
+@keyframes shrink {
+  from {
+    background-color: #8f8f7f;
+    width: 10vmin;
+    height: 10vmin;
+  }
+
+  to {
+    background-color: salmon;
+    width: 0;
+    height: 0;
+  }
+}
+@keyframes ifanoc {
+  from {
+    transform: rotateX(1800deg) rotateZ(1040deg);
+  }
+  to {
+    transform: rotateX(0deg) rotateZ(0deg);
+  }
+}
+.cellspecial {
+  background-color: salmon;
+  width: 10vmin;
+  height: 10vmin;
+  object-fit: scale-down;
+  animation-name: special;
+  animation-duration: 0.44s;
+  animation-iteration-count: infinite;
+  animation-direction: alternate;
+}
+.ifanoc {
+  animation-name: ifanoc;
+  animation-duration: 7s;
+  animation-timing-function: cubic-bezier(0.6, -0.28, 0.735, 0.045);
+  animation-iteration-count: infinite;
+  animation-direction: alternate;
+  width: 10vmin;
+  height: 10vmin;
+}

@@ -1,0 +1,96 @@
+<!doctype html>
+<html>
+  <head>
+    <meta charset="utf-8" />
+    <title>Match3</title>
+    <link rel="stylesheet" href="grid.css" />
+  </head>
+
+  <body>
+    <a href="index.html">With Piece Constraints</a>
+    <button
+      onclick="
+        nxt = nxt.concat(nxtfull.slice(200, 300));
+        draw();
+      "
+    >
+      Replenish Pieces
+    </button>
+    <h1
+      id="score"
+      style="
+        font-family:
+          &quot;Lucida Sans Unicode&quot;, &quot;Lucida Grande&quot;,
+          &quot;Lucida Sans&quot;, Arial, monospace;
+      "
+    ></h1>
+    <div class="grid" id="board"></div>
+    <marquee scrolldelay="60" direction="up">
+      hello to the people reading this
+    </marquee>
+    <hr />
+    Have fun!
+    <script src="logic.js"></script>
+    <script src="solver.js"></script>
+    <script>
+      goals = [144, 144];
+
+      draw();
+      setInterval(() => {
+        nxt = nxt.concat(nxtfull.slice(200, 380));
+      }, 30000); // Runs every 2 seconds
+    </script>
+    <!-- <button onclick="var b = best(board, nxt);console.log(b); imageelements[b.from.x+b.from.y*8].style.border = '2px solid red'; imageelements[b.to.x + b.to.y * 8].style.border = '2px dashed red';">solver</button> -->
+    <!-- <button onclick="var b = best2(board, nxt); console.log(b); imageelements[b.from.x+b.from.y*8].style.border = '2px solid orange'; imageelements[b.to.x + b.to.y * 8].style.border = '2px dashed orange';">strong solver AB</button> -->
+    <button
+      id="1523684"
+      style="opacity: 0.2"
+      onclick="
+        if (this.style.opacity == 0.2) return;
+        var b = best2(board, nxt);
+        console.log(b, this);
+        imageelements[b.from.x + b.from.y * 8].style.border =
+          '2px inset orange';
+        imageelements[b.to.x + b.to.y * 8].style.border = '2px outset orange';
+        this.innerHTML = b.total;
+      "
+    >
+      get semi-best move
+    </button>
+    <!-- <button id="A" onclick="var b = best3(board, nxt, 3); console.log(b); imageelements[b.from.x+b.from.y*8].style.border = '2px dotted green'; imageelements[b.to.x + b.to.y * 8].style.border = '2px dashed green';">slow. really strong solver [depth three]</button> -->
+    <button
+      id="yuasd"
+      style="opacity: 0.2"
+      ondblclick="
+        if (this.style.opacity == 0.2) return;
+        ratemoves = !ratemoves;
+        if (ratemoves) {
+          this.style.border = '2px inset orange';
+        } else {
+          this.style.border = 'none';
+        }
+      "
+    >
+      Double Click to enable rating moves (might take about ~500ms)
+    </button>
+    <br />
+    Win the game to unlock these <button>buttons.</button
+    ><input
+      draggable="true"
+      ondrag="
+        this.style.opacity = 1;
+        this.draggable = false;
+      "
+      style="opacity: 0; font-size: xx-small; width: 0.7rem"
+      oninput="
+        if (this.value === 'qazwsxedcrfvtgbyhnujmikolp[]') {
+          document.getElementById('yuasd').style.opacity = 1;
+          document.getElementById('1523684').style.opacity = 1;
+        } else {
+          document.getElementById('yuasd').style.opacity = 0.2;
+          document.getElementById('1523684').style.opacity = 0.2;
+        }
+      "
+    />
+  </body>
+</html>
